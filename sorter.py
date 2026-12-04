@@ -4,7 +4,7 @@ import shutil
 from watchdog.observers import Observer
 from watchdog.events import FileSystemEventHandler
 
-TARGET_DIR = "/Users/alim/Downloads"  # Укажите вашу папку
+TARGET_DIR = "/Users/alim/Downloads"
 
 EXTENSIONS_MAP = {
     "Images": [".jpg", ".jpeg", ".png", ".gif", ".svg", ".webp"],
