@@ -1,10 +1,11 @@
 import os
 import time
 import shutil
+from pathlib import Path
 from watchdog.observers import Observer
 from watchdog.events import FileSystemEventHandler
 
-TARGET_DIR = "/Users/alim/Downloads"
+TARGET_DIR = str(Path.home() / "Downloads")
 
 EXTENSIONS_MAP = {
     "Images": [".jpg", ".jpeg", ".png", ".gif", ".svg", ".webp"],
@@ -63,7 +64,7 @@ def move_file(file_path):
             final_name = os.path.basename(destination_path)
             print(f"[Moved] {final_name} -> {target_folder}/")
         except Exception as e:
-            print(f"Ошибка при перемещении {file_name}: {e}")
+            print(f"Could not move {file_name}: {e}")
 
 class DownloadHandler(FileSystemEventHandler):
     def on_created(self, event):
@@ -72,11 +73,11 @@ class DownloadHandler(FileSystemEventHandler):
 
 if __name__ == "__main__":
     if not os.path.exists(TARGET_DIR):
-        print(f"Ошибка: папка {TARGET_DIR} не найдена.")
+        print(f"Error: folder {TARGET_DIR} not found.")
         exit(1)
 
-    print(f"Запущен фоновый мониторинг папки: {TARGET_DIR}")
-    print("Для остановки нажмите Ctrl + C\n")
+    print(f"Watching folder: {TARGET_DIR}")
+    print("Press Ctrl + C to stop\n")
 
     event_handler = DownloadHandler()
     observer = Observer()
@@ -88,6 +89,6 @@ if __name__ == "__main__":
             time.sleep(1)
     except KeyboardInterrupt:
         observer.stop()
-        print("\nМониторинг остановлен.")
+        print("\nStopped.")
     
     observer.join()
